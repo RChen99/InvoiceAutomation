@@ -153,6 +153,18 @@ public class InvoiceGeneratorTests
     }
 
     [Fact]
+    public void NamedPair_WritesPrefixedFileNames()
+    {
+        using var directory = new TempOutput();
+        InvoiceGenerator.Generate(new GenerationRequest(4, 2, 3), directory.Path, "april");
+
+        Assert.True(File.Exists(Path.Combine(directory.Path, "april_billed.csv")));
+        Assert.True(File.Exists(Path.Combine(directory.Path, "april_paid.csv")));
+        Assert.True(File.Exists(Path.Combine(directory.Path, "april_answer_key.csv")));
+        Assert.False(File.Exists(Path.Combine(directory.Path, "billed.csv")));
+    }
+
+    [Fact]
     public void TwentyThousandRows_StayConsistentWithTheAnswerKey()
     {
         using var directory = new TempOutput();

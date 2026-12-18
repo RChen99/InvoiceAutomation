@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using InvoiceAutomation.Core.Csv;
 
 namespace InvoiceAutomation.Core;
@@ -13,16 +14,25 @@ public static class InvoiceGenerator
     public const string PaidFileName = "paid.csv";
     public const string AnswerKeyFileName = "answer_key.csv";
 
-    public static IReadOnlyList<PlantedError> Generate(GenerationRequest request, string outputDirectory)
+    public static string BilledFile(string? pairName) => Named(pairName, BilledFileName);
+
+    public static string PaidFile(string? pairName) => Named(pairName, PaidFileName);
+
+    public static string AnswerKeyFile(string? pairName) => Named(pairName, AnswerKeyFileName);
+
+    public static IReadOnlyList<PlantedError> Generate(
+        GenerationRequest request,
+        string outputDirectory,
+        string? pairName = null)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentException.ThrowIfNullOrWhiteSpace(outputDirectory);
 
         Directory.CreateDirectory(outputDirectory);
 
-        var billedPath = Path.Combine(outputDirectory, BilledFileName);
-        var paidPath = Path.Combine(outputDirectory, PaidFileName);
-        var answerPath = Path.Combine(outputDirectory, AnswerKeyFileName);
+        var billedPath = Path.Combine(outputDirectory, BilledFile(pairName));
+        var paidPath = Path.Combine(outputDirectory, PaidFile(pairName));
+        var answerPath = Path.Combine(outputDirectory, AnswerKeyFile(pairName));
         var plannedByRow = ChooseErrors(request);
         var planted = new List<PlantedError>(request.ErrorCount);
 
@@ -199,6 +209,22 @@ public static class InvoiceGenerator
             value ^= value >> 15;
             return (int)value;
         }
+    }
+
+    private static string Named(string? pairName, string defaultFileName)
+    {
+        if (string.IsNullOrWhiteSpace(pairName))
+        {
+            return defaultFileName;
+        }
+
+        if (!Regex.IsMatch(pairName, "^[A-Za-z0-9_-]+$"))
+        {
+            throw new ArgumentException(
+                "The name can only contain letters, numbers, dashes, and underscores.");
+        }
+
+        return pairName + "_" + defaultFileName;
     }
 
     private readonly record struct PlannedError(MismatchType Type, InvoiceFile DuplicateIn);

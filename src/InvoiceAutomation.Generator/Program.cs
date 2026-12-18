@@ -25,8 +25,11 @@ public static class Program
         {
             var arguments = parsed.Arguments!;
             var request = new GenerationRequest(arguments.RowCount, arguments.ErrorCount, arguments.Seed);
-            var errors = InvoiceGenerator.Generate(request, arguments.OutputDirectory);
-            Console.WriteLine($"Wrote billed.csv, paid.csv, and answer_key.csv to {Path.GetFullPath(arguments.OutputDirectory)}");
+            var errors = InvoiceGenerator.Generate(request, arguments.OutputDirectory, arguments.PairName);
+            var billedName = InvoiceGenerator.BilledFile(arguments.PairName);
+            var paidName = InvoiceGenerator.PaidFile(arguments.PairName);
+            var answerName = InvoiceGenerator.AnswerKeyFile(arguments.PairName);
+            Console.WriteLine($"Wrote {billedName}, {paidName}, and {answerName} to {Path.GetFullPath(arguments.OutputDirectory)}");
             Console.WriteLine($"Records: {arguments.RowCount}. Planted errors: {errors.Count}. Seed: {arguments.Seed}.");
             return 0;
         }

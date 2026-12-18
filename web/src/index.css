@@ -1,0 +1,139 @@
+:root {
+  color: #1c1915;
+  background: #f3efe6;
+  font-family: "Segoe UI", "Source Sans 3", sans-serif;
+  line-height: 1.4;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #0f6b4c;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+section {
+  margin-top: 28px;
+}
+
+h2 { margin: 0; font-size: 18px; }
+
+.toolbar, .pager, .review {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.toolbar { margin-bottom: 12px; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #4d463c;
+}
+
+select, textarea, button, a {
+  font: inherit;
+}
+
+select, textarea {
+  background: white;
+  border: 1px solid #d5cdc0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: inherit;
+}
+
+textarea { min-width: 320px; min-height: 72px; }
+
+button, a {
+  background: #0f6b4c;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled, a.disabled {
+  background: #b7b1a6;
+  pointer-events: none;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #ddd4c6;
+  border-radius: 8px;
+  background: white;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee6da;
+  vertical-align: top;
+}
+
+th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b6256;
+}
+
+tr.selected { background: #e7f4ee; }
+tbody tr { cursor: pointer; }
+
+.status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #eee6da;
+}
+
+.status.completed { background: #d8f3e6; color: #0b5a3e; }
+.status.failed { background: #fde2dc; color: #8d2b1b; }
+.status.loading, .status.comparing { background: #fff1cc; color: #7a5600; }
+
+.reason {
+  display: block;
+  color: #4d463c;
+  font-weight: 400;
+}
+
+.banner {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  background: #fff4e8;
+  border: 1px solid #efd3b0;
+  border-radius: 8px;
+}
+
+.pager { margin-top: 12px; }
+.review { margin-top: 16px; }

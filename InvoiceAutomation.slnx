@@ -1,9 +1,14 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/InvoiceAutomation.Api/InvoiceAutomation.Api.csproj" />
     <Project Path="src/InvoiceAutomation.Core/InvoiceAutomation.Core.csproj" />
+    <Project Path="src/InvoiceAutomation.Data/InvoiceAutomation.Data.csproj" />
     <Project Path="src/InvoiceAutomation.Generator/InvoiceAutomation.Generator.csproj" />
+    <Project Path="src/InvoiceAutomation.Worker/InvoiceAutomation.Worker.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/InvoiceAutomation.Api.Tests/InvoiceAutomation.Api.Tests.csproj" />
+    <Project Path="tests/InvoiceAutomation.Data.Tests/InvoiceAutomation.Data.Tests.csproj" />
     <Project Path="tests/InvoiceAutomation.Generator.Tests/InvoiceAutomation.Generator.Tests.csproj" />
   </Folder>
 </Solution>

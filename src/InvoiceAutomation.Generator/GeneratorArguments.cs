@@ -16,17 +16,19 @@ public sealed class GeneratorArguments
           --errors, -e    How many mismatches to plant (0 through the row count)
           --seed, -s      Whole number that makes the same run repeatable
           --output, -o    Folder for billed.csv, paid.csv, and answer_key.csv
+          --name, -n      Optional file prefix, such as april, which writes april_billed.csv
           --help, -h      Show this help
 
         Each record gets at most one planted error.
         """;
 
-    public GeneratorArguments(int rowCount, int errorCount, int seed, string outputDirectory)
+    public GeneratorArguments(int rowCount, int errorCount, int seed, string outputDirectory, string? pairName = null)
     {
         RowCount = rowCount;
         ErrorCount = errorCount;
         Seed = seed;
         OutputDirectory = outputDirectory;
+        PairName = pairName;
     }
 
     public int RowCount { get; }
@@ -36,6 +38,8 @@ public sealed class GeneratorArguments
     public int Seed { get; }
 
     public string OutputDirectory { get; }
+
+    public string? PairName { get; }
 
     public static ParseResult Parse(string[] args)
     {
@@ -48,6 +52,7 @@ public sealed class GeneratorArguments
         int? errors = null;
         int? seed = null;
         string? output = null;
+        string? pairName = null;
 
         for (var i = 0; i < args.Length; i++)
         {
@@ -101,6 +106,20 @@ public sealed class GeneratorArguments
                     seed = seedValue;
                     break;
 
+                case "--name" or "-n":
+                    if (pairName is not null)
+                    {
+                        return ParseResult.Fail("--name was provided more than once.");
+                    }
+
+                    if (!TryReadText(args, ref i, "--name", out var nameValue, out var nameError))
+                    {
+                        return ParseResult.Fail(nameError);
+                    }
+
+                    pairName = nameValue;
+                    break;
+
                 case "--output" or "-o":
                     if (output is not null)
                     {
@@ -146,7 +165,7 @@ public sealed class GeneratorArguments
             return ParseResult.Fail("Missing " + string.Join(", ", missing) + ".");
         }
 
-        return ParseResult.Ok(new GeneratorArguments(rows!.Value, errors!.Value, seed!.Value, output!));
+        return ParseResult.Ok(new GeneratorArguments(rows!.Value, errors!.Value, seed!.Value, output!, pairName));
     }
 
     private static bool IsHelp(string token)
