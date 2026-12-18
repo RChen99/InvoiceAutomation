@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/InvoiceAutomation.Core/InvoiceAutomation.Core.csproj" />
+    <Project Path="src/InvoiceAutomation.Generator/InvoiceAutomation.Generator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/InvoiceAutomation.Generator.Tests/InvoiceAutomation.Generator.Tests.csproj" />
+  </Folder>
+</Solution>
